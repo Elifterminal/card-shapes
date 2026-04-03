@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Card Shapes Catalog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --card-hover: #222;
+            --text: #f0f0f0;
+            --text-muted: #888;
+            --accent: #E8C547;
+            --border: #2a2a2a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 3rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card {
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.3s ease,
+                        background 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            line-height: 1.3;
+            padding: 1rem;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(232,197,71,0.1) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.08) translateY(-4px);
+            box-shadow: 0 12px 40px rgba(232, 197, 71, 0.15);
+            background: var(--card-hover);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:active {
+            transform: scale(1.02);
+        }
+
+        .card-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* ===== SHAPES ===== */
+
+        .shape-rectangle {
+            border-radius: 0;
+        }
+
+        .shape-rounded {
+            border-radius: 12px;
+        }
+
+        .shape-pill {
+            border-radius: 90px;
+            width: 200px;
+            height: 100px;
+        }
+
+        .shape-circle {
+            border-radius: 50%;
+        }
+
+        .shape-oval {
+            border-radius: 50%;
+            width: 200px;
+            height: 140px;
+        }
+
+        .shape-heart {
+            clip-path: path('M90 160 C90 160 20 110 20 65 C20 35 45 15 70 25 C80 30 88 40 90 50 C92 40 100 30 110 25 C135 15 160 35 160 65 C160 110 90 160 90 160Z');
+            background: var(--card-bg);
+        }
+
+        .shape-star {
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        .shape-star-6 {
+            clip-path: polygon(50% 0%, 63% 25%, 93% 7%, 81% 37%, 100% 57%, 69% 57%, 50% 100%, 31% 57%, 0% 57%, 19% 37%, 7% 7%, 37% 25%);
+        }
+
+        .shape-hexagon {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+        }
+
+        .shape-octagon {
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+        }
+
+        .shape-diamond {
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+
+        .shape-pentagon {
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+        }
+
+        .shape-triangle {
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            height: 200px;
+        }
+
+        .shape-triangle-inv {
+            clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+            height: 200px;
+        }
+
+        .shape-shield {
+            clip-path: polygon(50% 0%, 100% 15%, 100% 65%, 50% 100%, 0% 65%, 0% 15%);
+        }
+
+        .shape-badge {
+            clip-path: polygon(50% 0%, 65% 10%, 100% 10%, 90% 40%, 100% 70%, 75% 80%, 50% 100%, 25% 80%, 0% 70%, 10% 40%, 0% 10%, 35% 10%);
+        }
+
+        .shape-cross {
+            clip-path: polygon(35% 0%, 65% 0%, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0% 65%, 0% 35%, 35% 35%);
+        }
+
+        .shape-arrow-right {
+            clip-path: polygon(0% 20%, 60% 20%, 60% 0%, 100% 50%, 60% 100%, 60% 80%, 0% 80%);
+            width: 200px;
+            height: 140px;
+        }
+
+        .shape-bone {
+            clip-path: path('M30 55 C10 55 0 45 0 35 C0 20 10 15 20 15 C30 15 35 20 40 30 L140 30 C145 20 150 15 160 15 C170 15 180 20 180 35 C180 45 170 55 150 55 L150 125 C170 125 180 135 180 145 C180 160 170 165 160 165 C150 165 145 160 140 150 L40 150 C35 160 30 165 20 165 C10 165 0 160 0 145 C0 135 10 125 30 125 Z');
+        }
+
+        .shape-leaf {
+            clip-path: path('M90 10 C130 10 170 50 170 90 C170 140 130 170 90 170 C50 170 10 140 10 90 C10 60 30 30 90 10Z');
+        }
+
+        .shape-drop {
+            clip-path: path('M90 10 C90 10 170 80 170 120 C170 165 135 175 90 175 C45 175 10 165 10 120 C10 80 90 10 90 10Z');
+        }
+
+        .shape-cloud {
+            clip-path: path('M35 130 C15 130 5 115 5 100 C5 85 15 75 30 75 C30 55 45 40 65 40 C75 25 90 15 110 15 C140 15 160 35 165 60 C175 65 180 75 180 90 C180 110 165 125 145 130 Z');
+        }
+
+        .shape-egg {
+            clip-path: ellipse(42% 50% at 50% 50%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            clip-path: none;
+        }
+
+        .shape-arch {
+            clip-path: polygon(0% 100%, 0% 40%, 5% 25%, 15% 12%, 30% 4%, 50% 0%, 70% 4%, 85% 12%, 95% 25%, 100% 40%, 100% 100%);
+        }
+
+        .shape-parallelogram {
+            clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+            width: 200px;
+            height: 140px;
+        }
+
+        .shape-trapezoid {
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+            width: 200px;
+            height: 150px;
+        }
+
+        .shape-rhombus {
+            clip-path: polygon(50% 0%, 90% 50%, 50% 100%, 10% 50%);
+            width: 200px;
+            height: 200px;
+        }
+
+        .shape-ticket {
+            clip-path: polygon(0% 0%, 100% 0%, 100% 35%, 92% 50%, 100% 65%, 100% 100%, 0% 100%, 0% 65%, 8% 50%, 0% 35%);
+            width: 200px;
+            height: 130px;
+        }
+
+        .shape-wave {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+
+        .shape-blob {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+
+        .shape-blob-2 {
+            border-radius: 40% 60% 60% 40% / 70% 30% 70% 30%;
+        }
+
+        .shape-vinyl {
+            border-radius: 50%;
+            position: relative;
+        }
+        .shape-vinyl::after {
+            content: '';
+            position: absolute;
+            width: 30%;
+            height: 30%;
+            border-radius: 50%;
+            background: var(--bg);
+            top: 35%;
+            left: 35%;
+        }
+
+        .shape-flower {
+            clip-path: polygon(50% 0%, 60% 20%, 80% 5%, 75% 30%, 100% 30%, 82% 48%, 100% 65%, 75% 65%, 82% 90%, 60% 75%, 50% 100%, 40% 75%, 18% 90%, 25% 65%, 0% 65%, 18% 48%, 0% 30%, 25% 30%, 20% 5%, 40% 20%);
+        }
+
+        .shape-moon {
+            clip-path: path('M90 10 C135 10 170 45 170 90 C170 135 135 170 90 170 C65 170 43 158 30 140 C55 150 80 135 80 90 C80 45 55 30 30 40 C43 22 65 10 90 10Z');
+        }
+
+        .shape-paw {
+            clip-path: path('M90 175 C70 175 55 155 55 140 C40 145 20 140 15 125 C10 110 20 95 35 95 C30 80 35 60 50 55 C65 50 80 60 85 75 C90 60 100 50 115 50 C130 50 145 60 150 75 C155 60 165 50 175 55 C185 60 190 80 180 95 C190 100 195 115 185 130 C175 145 155 145 140 140 C140 155 125 175 105 175 Z');
+            width: 200px;
+            height: 190px;
+        }
+
+        .shape-bookmark {
+            clip-path: polygon(10% 0%, 90% 0%, 90% 100%, 50% 75%, 10% 100%);
+            height: 210px;
+            width: 150px;
+        }
+
+        .shape-speech {
+            clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 65% 70%, 40% 100%, 45% 70%, 0% 70%);
+            width: 200px;
+            height: 160px;
+        }
+
+        .shape-tab {
+            clip-path: polygon(5% 15%, 15% 0%, 85% 0%, 95% 15%, 100% 15%, 100% 100%, 0% 100%, 0% 15%);
+            width: 200px;
+            height: 170px;
+        }
+
+        .shape-chevron {
+            clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%);
+            width: 180px;
+            height: 150px;
+        }
+
+        /* Section headers */
+        .section-header {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem 0 0.5rem;
+            border-top: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .section-header:first-child {
+            border-top: none;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Card Shapes Catalog</h1>
+    <p class="subtitle">Tap or hover to see effects. Reference these by name for future themes.</p>
+
+    <div class="grid">
+
+        <!-- BASICS -->
+        <div class="section-header"><h2>Basics</h2></div>
+
+        <div class="card-wrapper">
+            <div class="card shape-rectangle">Rectangle</div>
+            <span class="card-label">rectangle</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-rounded">Rounded</div>
+            <span class="card-label">rounded</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-pill">Pill</div>
+            <span class="card-label">pill</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-circle">Circle</div>
+            <span class="card-label">circle</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-oval">Oval</div>
+            <span class="card-label">oval</span>
+        </div>
+
+        <!-- GEOMETRIC -->
+        <div class="section-header"><h2>Geometric</h2></div>
+
+        <div class="card-wrapper">
+            <div class="card shape-diamond">Diamond</div>
+            <span class="card-label">diamond</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-hexagon">Hexagon</div>
+            <span class="card-label">hexagon</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-octagon">Octagon</div>
+            <span class="card-label">octagon</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-pentagon">Pentagon</div>
+            <span class="card-label">pentagon</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-triangle">Triangle</div>
+            <span class="card-label">triangle</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-triangle-inv">Inv Triangle</div>
+            <span class="card-label">triangle-inv</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-rhombus">Rhombus</div>
+            <span class="card-label">rhombus</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-parallelogram">Parallelogram</div>
+            <span class="card-label">parallelogram</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-trapezoid">Trapezoid</div>
+            <span class="card-label">trapezoid</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-chevron">Chevron</div>
+            <span class="card-label">chevron</span>
+        </div>
+
+        <!-- SYMBOLS -->
+        <div class="section-header"><h2>Symbols</h2></div>
+
+        <div class="card-wrapper">
+            <div class="card shape-heart">Heart</div>
+            <span class="card-label">heart</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-star">Star</div>
+            <span class="card-label">star</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-star-6">Star 6pt</div>
+            <span class="card-label">star-6</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-cross">Cross</div>
+            <span class="card-label">cross</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-shield">Shield</div>
+            <span class="card-label">shield</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-badge">Badge</div>
+            <span class="card-label">badge</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-moon">Moon</div>
+            <span class="card-label">moon</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-arrow-right">Arrow</div>
+            <span class="card-label">arrow</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-bookmark">Bookmark</div>
+            <span class="card-label">bookmark</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-flower">Flower</div>
+            <span class="card-label">flower</span>
+        </div>
+
+        <!-- ORGANIC -->
+        <div class="section-header"><h2>Organic</h2></div>
+
+        <div class="card-wrapper">
+            <div class="card shape-leaf">Leaf</div>
+            <span class="card-label">leaf</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-drop">Drop</div>
+            <span class="card-label">drop</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-egg">Egg</div>
+            <span class="card-label">egg</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-cloud">Cloud</div>
+            <span class="card-label">cloud</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-wave">Wave</div>
+            <span class="card-label">wave</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-blob">Blob</div>
+            <span class="card-label">blob</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-blob-2">Blob 2</div>
+            <span class="card-label">blob-2</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-paw">Paw</div>
+            <span class="card-label">paw</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-bone">Bone</div>
+            <span class="card-label">bone</span>
+        </div>
+
+        <!-- NICHE -->
+        <div class="section-header"><h2>Niche / UI</h2></div>
+
+        <div class="card-wrapper">
+            <div class="card shape-arch">Arch</div>
+            <span class="card-label">arch</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-ticket">Ticket</div>
+            <span class="card-label">ticket</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-vinyl">Vinyl</div>
+            <span class="card-label">vinyl</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-speech">Speech</div>
+            <span class="card-label">speech</span>
+        </div>
+        <div class="card-wrapper">
+            <div class="card shape-tab">Tab</div>
+            <span class="card-label">tab</span>
+        </div>
+
+    </div>
+</body>
+</html>
